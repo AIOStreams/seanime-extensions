@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.4](https://github.com/AIOStreams/seanime-extensions/compare/v0.10.3...v0.10.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **torrent-provider:** search OVAs, ONAs and specials as series ([fa748a9](https://github.com/AIOStreams/seanime-extensions/commit/fa748a9c8de23d705e7500a3d03a81439c63a70b))
+
 ## [0.10.3](https://github.com/AIOStreams/seanime-extensions/compare/v0.10.2...v0.10.3) (2026-10-28)
 
 
