@@ -50,7 +50,6 @@ class Provider {
       encryptedPassword,
       variants
     );
-    const type = opts.media.format === 'TV' ? 'series' : 'movie';
 
     let id: ParsedId | null = null;
 
@@ -81,18 +80,19 @@ class Provider {
           animeEntry,
           $getUserPreference('searchId') as PreferredSearchId
         );
-        if (type === 'movie') {
-          id.season = undefined;
-          id.episode = undefined;
-        }
       }
     }
 
+    const { format, episodeCount } = opts.media;
+    // Databases list a one-off that belongs to no season as a movie.
+    const isMovie =
+      format === 'MOVIE' ||
+      (format !== 'TV' && episodeCount === 1 && id.season === undefined);
     const response = await aiostreams.search(
-      type,
+      isMovie ? 'movie' : 'series',
       formatIdForSearch(id),
-      id.season,
-      id.episode
+      isMovie ? undefined : id.season,
+      isMovie ? undefined : id.episode
     );
 
     return response.results
